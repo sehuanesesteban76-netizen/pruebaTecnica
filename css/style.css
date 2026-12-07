@@ -1,0 +1,501 @@
+:root {
+
+    /* Background colors */
+    --backgroundColor: #0c0f12;
+    --cardBackgroundColor: #1c2127;
+
+    /* Main colors */
+    --primaryColor: #a5ceff;
+    --whiteColor: #ffffff;
+    --blackColor: #0c0f12;
+
+    /* Text colors */
+    --titleColor: #ffffff;
+    --paragraphColor: #a0a0a0;
+    --highlightTextColor: #a5ceff;
+
+    /* Link colors */
+    --linkColor: #ffffff;
+    --linkHoverColor: #a5ceff;
+
+    /* Border colors */
+    --borderColor: #363b40;
+    --buttonBorderColor: #a0a0a0;
+
+    /* Button colors */
+    --primaryButtonBackground: #a5ceff;
+    --primaryButtonTextColor: #0c0f12;
+    --outlineButtonBackground: transparent;
+    --outlineButtonTextColor: #ffffff;
+
+    /* Card hover colors */
+    --cardHoverBackground: #a5ceff;
+    --cardHoverTextColor: #0c0f12;
+
+    /* Font family */
+    --fontFamily: "Satoshi", sans-serif;
+
+    /* Font sizes */
+    --extraSmallSize: 0.75rem;
+    --smallSize: 0.875rem;
+    --midSize: 1rem;
+    --bigSize: 1.25rem;
+    --extraBigSize: 1.5rem;
+
+    /* Title sizes */
+    --mainTitleSize: 3.5rem;
+    --sectionTitleSize: 2.5rem;
+    --cardTitleSize: 1.5rem;
+    --processNumberSize: 4rem;
+
+    /* Font weights */
+    --regularWeight: 400;
+    --mediumWeight: 500;
+    --semiBoldWeight: 600;
+    --boldWeight: 700;
+
+    /* Line height */
+    --titleLineHeight: 1.2;
+    --paragraphLineHeight: 1.6;
+
+    /* Spacing */
+    --extraSmallSpacing: 0.5rem;
+    --smallSpacing: 0.75rem;
+    --midSpacing: 1rem;
+    --bigSpacing: 1.5rem;
+    --extraBigSpacing: 2rem;
+    --sectionSpacing: 5rem;
+
+    /* Border radius */
+    --smallRadius: 0.375rem;
+    --midRadius: 0.75rem;
+    --bigRadius: 1.25rem;
+    --extraBigRadius: 2rem;
+    --circleRadius: 50%;
+
+    /* Layout */
+    --containerMaxWidth: 75rem;
+    --containerPadding: 1.5rem;
+
+    /* Icons */
+    --smallIconSize: 1.25rem;
+    --midIconSize: 1.5rem;
+    --bigIconSize: 2rem;
+
+    /* Transitions */
+    --fastTransition: 0.2s ease;
+    --normalTransition: 0.3s ease;
+    --slowTransition: 0.5s ease;
+
+}
+
+/* Here I will reset the CSS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* My global styles */
+
+body {
+    background-color: var(--backgroundColor);
+    color: var(--whiteColor);
+    font-family: var(--fontFamily);
+    font-size: var(--midSize);
+    line-height: var(--paragraphLineHeight);
+}
+
+a {
+    color: var(--linkColor);
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* Header - In this case Mobile First */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+    max-width: var(--containerMaxWidth);
+
+    margin: 0 auto;
+    padding: var(--midSpacing) var(--containerPadding);
+}
+
+.header > img {
+    width: var(--bigIconSize);
+    height: auto;
+}
+
+.menu-toggle {
+    background-color: transparent;
+    color: var(--whiteColor);
+    font-size: var(--extraBigSize);
+    border: none;
+    cursor: pointer;
+}
+
+.navigation {
+    display: none;
+    width: 100%;
+}
+
+.menu-checkbox:checked ~ .navigation {
+    display: block;
+}
+
+.menu-checkbox:focus-visible + .menu-toggle {
+    outline: 2px solid var(--primaryColor);
+}
+.navigation ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bigSpacing);
+    list-style: none;
+    padding-top: var(--bigSpacing);
+}
+
+.navigation a {
+    color: var(--linkColor);
+    font-size: var(--midSize);
+    font-weight: var(--mediumWeight);
+    transition: color var(--normalTransition);
+}
+
+.navigation a:hover {
+    color: var(--linkHoverColor);
+}
+
+.btn-outline {
+    display: inline-block;
+    background-color: var(--outlineButtonBackground);
+    color: var(--outlineButtonTextColor);
+
+    border: 1px solid var(--buttonBorderColor);
+    border-radius: var(--smallRadius);
+
+    padding: var(--smallSpacing) var(--bigSpacing);
+    font-size: var(--smallSize);
+    font-weight: var(--mediumWeight);
+
+    transition: var(--normalTransition);
+}
+
+.btn-outline:hover {
+    background-color: var(--primaryColor);
+    color: var(--blackColor);
+    border-color: var(--primaryColor);
+}
+
+.menu-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+/* Hero section - style for Mobile First */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--extraBigSpacing);
+
+    width: 100%;
+    max-width: var(--containerMaxWidth);
+
+    margin: 0 auto;
+    padding: var(--sectionSpacing) var(--containerPadding);
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bigSpacing);
+    text-align: center;
+    width: 100%;
+}
+
+.hero-content h1 {
+    font-size: var(--sectionTitleSize);
+    font-weight: var(--boldWeight);
+    line-height: var(--titleLineHeight);
+    color: var(--titleColor);
+}
+
+.hero-content h1 span {
+    color: var(--highlightTextColor);
+}
+
+.hero-content p {
+    font-size: var(--midSize);
+    color: var(--paragraphColor);
+    line-height: var(--paragraphLineHeight);
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--midSpacing);
+}
+
+.primary-button {
+    display: inline-block;
+    background-color: var(--primaryButtonBackground);
+    color: var(--primaryButtonTextColor);
+
+    padding: var(--smallSpacing) var(--bigSpacing);
+    border-radius: var(--smallRadius);
+
+    font-size: var(--midSize);
+    font-weight: var(--semiBoldWeight);
+
+    transition: var(--normalTransition);
+}
+
+.primary-button:hover {
+    background-color: var(--whiteColor);
+}
+
+.secondary-button {
+    color: var(--linkColor);
+    font-size: var(--midSize);
+    font-weight: var(--mediumWeight);
+    transition: var(--normalTransition);
+}
+
+.secondary-button:hover {
+    color: var(--linkHoverColor);
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 30rem;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 1rem 1rem 1rem 10rem;
+}
+
+/* Companies section - style for Mobile First */
+
+.companies {
+    width: 100%;
+    max-width: var(--containerMaxWidth);
+    margin: 0 auto;
+    padding: var(--extraBigSpacing) var(--containerPadding);
+}
+
+.companies-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    justify-items: center;
+    gap: var(--extraBigSpacing);
+}
+
+.company-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.company-logo img {
+    width: 100%;
+    max-width: 8rem;
+    height: auto;
+}
+
+.company-logo:last-child {
+    grid-column: 1 / -1;
+}
+
+/* Services section mobile first */
+
+.services {
+    display: flex;
+    flex-direction: column;
+    gap: var(--extraBigSpacing);
+
+    width: 100%;
+    max-width: var(--containerMaxWidth);
+
+    margin: 0 auto;
+    padding: var(--sectionSpacing) var(--containerPadding);
+}
+
+.services-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bigSpacing);
+    text-align: center;
+}
+
+.services-content h2 {
+    font-size: var(--sectionTitleSize);
+    font-weight: var(--boldWeight);
+    line-height: var(--titleLineHeight);
+    color: var(--titleColor);
+}
+
+.services-content p {
+    font-size: var(--midSize);
+    color: var(--paragraphColor);
+    line-height: var(--paragraphLineHeight);
+}
+
+
+.services-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--midSpacing);
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--midSpacing);
+
+    background-color: var(--cardBackgroundColor);
+    color: var(--whiteColor);
+
+    padding: var(--extraBigSpacing);
+    border-radius: var(--bigRadius);
+
+    transition: var(--normalTransition);
+}
+
+.service-card img {
+    width: var(--bigIconSize);
+    height: auto;
+    transition: filter var(--normalTransition);
+}
+
+.service-card h3 {
+    font-size: var(--cardTitleSize);
+    font-weight: var(--boldWeight);
+}
+
+.service-card p {
+    font-size: var(--smallSize);
+    color: var(--paragraphColor);
+    line-height: var(--paragraphLineHeight);
+    transition: color var(--normalTransition);
+}
+
+.service-card a {
+    color: var(--primaryColor);
+    font-size: var(--smallSize);
+    font-weight: var(--semiBoldWeight);
+
+    margin-top: auto;
+    transition: color var(--normalTransition);
+}.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--midSpacing);
+
+    background-color: var(--cardBackgroundColor);
+    color: var(--whiteColor);
+
+    padding: var(--extraBigSpacing);
+    border-radius: var(--bigRadius);
+
+    transition: var(--normalTransition);
+}
+
+.service-card img {
+    width: var(--bigIconSize);
+    height: auto;
+    transition: filter var(--normalTransition);
+}
+
+.service-card h3 {
+    font-size: var(--cardTitleSize);
+    font-weight: var(--boldWeight);
+}
+
+.service-card p {
+    font-size: var(--smallSize);
+    color: var(--paragraphColor);
+    line-height: var(--paragraphLineHeight);
+    transition: color var(--normalTransition);
+}
+
+.service-card a {
+    color: var(--primaryColor);
+    font-size: var(--smallSize);
+    font-weight: var(--semiBoldWeight);
+
+    margin-top: auto;
+    transition: color var(--normalTransition);
+}
+
+.service-card:hover,
+.service-card:focus-within {
+    background-color: var(--cardHoverBackground);
+    color: var(--cardHoverTextColor);
+}
+
+.service-card:hover p,
+.service-card:hover a,
+.service-card:focus-within p,
+.service-card:focus-within a {
+    color: var(--cardHoverTextColor);
+}
+
+.service-card:hover img,
+.service-card:focus-within img {
+    filter: brightness(0);
+}
+
+/*section proven mobile first*/
+/* Process section */
+
+.process {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bigSpacing);
+
+    width: 100%;
+    max-width: var(--containerMaxWidth);
+
+    margin: 0 auto;
+    padding: var(--sectionSpacing) var(--containerPadding);
+
+    text-align: center;
+}
+
+.process h2 {
+    font-size: var(--sectionTitleSize);
+    font-weight: var(--boldWeight);
+    line-height: var(--titleLineHeight);
+}
+
+.process > p {
+    font-size: var(--midSize);
+    color: var(--paragraphColor);
+}
